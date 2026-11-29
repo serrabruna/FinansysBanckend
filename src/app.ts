@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import './config/supabase.js';
+import { errorHandler } from './shared/errors/errorHandler.js';
 
 const app = express();
 
@@ -10,8 +12,13 @@ app.use(cors({
 app.use(express.json());
 
 app.get('/api/status', (_req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    servico: 'FinanSys API',
+    timestamp: new Date().toISOString()
+  });
 });
 
+app.use(errorHandler);
 
 export { app };
