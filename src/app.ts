@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import './config/supabase.js';
+import { authRoutes } from './routes/auth.routes.js';
 import { errorHandler } from './shared/errors/errorHandler.js';
 
 const app = express();
@@ -18,6 +19,8 @@ app.get('/api/status', (_req, res) => {
     timestamp: new Date().toISOString()
   });
 });
+
+app.use('/api/auth', authRoutes);
 
 app.use(errorHandler);
 
