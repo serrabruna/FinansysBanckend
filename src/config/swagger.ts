@@ -1,4 +1,3 @@
-
 export const swaggerSpec = {
   openapi: '3.0.3',
   info: {
@@ -9,8 +8,8 @@ export const swaggerSpec = {
   },
   servers: [
     {
-      url: 'http://localhost:3000',
-      description: 'Servidor Local (Desenvolvimento)'
+      url: '/',
+      description: 'Servidor Atual (Local ou Produção)'
     }
   ],
   tags: [

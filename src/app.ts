@@ -22,6 +22,7 @@ const origensEnv = (process.env.CORS_ORIGIN || 'http://localhost:4200')
 const origensPermitidas = new Set([
   ...origensEnv,
   'http://localhost:3000',
+  'https://finansys-api-ggra.onrender.com',
   ...(process.env.API_URL ? [process.env.API_URL.trim()] : [])
 ]);
 
