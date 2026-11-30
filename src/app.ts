@@ -12,8 +12,19 @@ import { errorHandler } from './shared/errors/errorHandler.js';
 
 const app = express();
 
+const origensPermitidas = (process.env.CORS_ORIGIN || 'http://localhost:4200')
+  .split(',')
+  .map((origem) => origem.trim())
+  .filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:4200',
+  origin: (origin, callback) => {
+    if (!origin || origensPermitidas.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error(`Origem não permitida pelo CORS: ${origin}`));
+    }
+  },
   credentials: true
 }));
 app.use(express.json());
