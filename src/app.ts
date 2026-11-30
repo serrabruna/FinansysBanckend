@@ -4,6 +4,7 @@ import './config/supabase.js';
 import { authRoutes } from './routes/auth.routes.js';
 import { empresaRoutes } from './routes/empresa.routes.js';
 import { planoContasRoutes } from './routes/planoContas.routes.js';
+import { lancamentoRoutes } from './routes/lancamento.routes.js';
 import { errorHandler } from './shared/errors/errorHandler.js';
 
 const app = express();
@@ -25,6 +26,7 @@ app.get('/api/status', (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/empresas', empresaRoutes);
 app.use('/api/empresas/:empresaId/plano-contas', planoContasRoutes);
+app.use('/api/empresas/:empresaId/lancamentos', lancamentoRoutes);
 
 app.use(errorHandler);
 
