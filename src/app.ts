@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import './config/supabase.js';
 import { authRoutes } from './routes/auth.routes.js';
+import { empresaRoutes } from './routes/empresa.routes.js';
 import { errorHandler } from './shared/errors/errorHandler.js';
 
 const app = express();
@@ -21,6 +22,7 @@ app.get('/api/status', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/empresas', empresaRoutes);
 
 app.use(errorHandler);
 
