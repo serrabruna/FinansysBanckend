@@ -14,14 +14,16 @@ import { errorHandler } from './shared/errors/errorHandler.js';
 
 const app = express();
 
-const origensEnv = (process.env.CORS_ORIGIN || 'http://localhost:4200')
+const origensEnv = (process.env.CORS_ORIGIN || '')
   .split(',')
   .map((origem) => origem.trim())
   .filter(Boolean);
 
 const origensPermitidas = new Set([
   ...origensEnv,
+  'http://localhost:4200',
   'http://localhost:3000',
+  'https://contabilidade-finansys.vercel.app',
   'https://finansys-api-ggra.onrender.com',
   ...(process.env.API_URL ? [process.env.API_URL.trim()] : [])
 ]);
