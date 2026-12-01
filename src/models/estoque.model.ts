@@ -24,6 +24,8 @@ export interface MovimentacaoEstoque {
   quantidade: number;
   custoUnitario: number;
   valorTotal: number;
+  saldoQuantidadeApos: number;
+  saldoValorTotalApos: number;
   precoVendaUnitario: number | null;
   valorVendaTotal: number | null;
   documento: string | null;

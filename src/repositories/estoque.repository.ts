@@ -3,7 +3,7 @@ import {
   CriarMovimentacaoPersistir,
   CriarProdutoInput,
   MovimentacaoEstoque,
-  ProdutoEstoque
+  ProdutoEstoque,
 } from '../models/estoque.model.js';
 import { AppError } from '../shared/errors/AppError.js';
 
@@ -52,7 +52,7 @@ export class EstoqueRepository {
         nome: dados.nome,
         unidade: dados.unidade,
         quantidade_atual: dados.quantidadeInicial ?? 0,
-        custo_medio: dados.custoInicial ?? 0
+        custo_medio: dados.custoInicial ?? 0,
       })
       .select('*')
       .single();
@@ -70,13 +70,13 @@ export class EstoqueRepository {
   async atualizarSaldoECusto(
     produtoId: number,
     quantidadeAtual: number,
-    custoMedio: number
+    custoMedio: number,
   ): Promise<ProdutoEstoque> {
     const { data, error } = await supabase
       .from('produtos_estoque')
       .update({
         quantidade_atual: quantidadeAtual,
-        custo_medio: custoMedio
+        custo_medio: custoMedio,
       })
       .eq('id', produtoId)
       .select('*')
@@ -119,7 +119,7 @@ export class EstoqueRepository {
         preco_venda_unitario: dados.precoVendaUnitario ?? null,
         valor_venda_total: dados.valorVendaTotal ?? null,
         documento: dados.documento ?? null,
-        observacao: dados.observacao ?? null
+        observacao: dados.observacao ?? null,
       })
       .select(`
         *,
@@ -147,7 +147,7 @@ export class EstoqueRepository {
       quantidadeAtual: qtd,
       custoMedio: custo,
       valorTotalEstoque: Math.round(qtd * custo * 100) / 100,
-      criadoEm: row.criado_em
+      criadoEm: row.criado_em,
     };
   }
 
@@ -164,11 +164,13 @@ export class EstoqueRepository {
       quantidade: Number(row.quantidade),
       custoUnitario: Number(row.custo_unitario),
       valorTotal: Number(row.valor_total),
+      saldoQuantidadeApos: 0,
+      saldoValorTotalApos: 0,
       precoVendaUnitario: row.preco_venda_unitario !== null ? Number(row.preco_venda_unitario) : null,
       valorVendaTotal: row.valor_venda_total !== null ? Number(row.valor_venda_total) : null,
       documento: row.documento,
       observacao: row.observacao,
-      criadoEm: row.criado_em
+      criadoEm: row.criado_em,
     };
   }
 }
