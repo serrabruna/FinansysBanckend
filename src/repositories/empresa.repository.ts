@@ -3,22 +3,33 @@ import { AtualizarEmpresaInput, CriarEmpresaInput, Empresa } from '../models/emp
 import { AppError } from '../shared/errors/AppError.js';
 
 export class EmpresaRepository {
-  async listar(): Promise<Empresa[]> {
-    const { data, error } = await supabase
+  async listar(usuarioId?: string): Promise<Empresa[]> {
+    let query = supabase
       .from('empresas')
       .select('*')
       .order('razao_social', { ascending: true });
+
+    if (usuarioId) {
+      query = query.eq('usuario_id', usuarioId);
+    }
+
+    const { data, error } = await query;
 
     if (error) throw new AppError(error.message, 500);
     return (data ?? []).map(this.mapRow);
   }
 
-  async buscarPorId(id: number): Promise<Empresa | null> {
-    const { data, error } = await supabase
+  async buscarPorId(id: number, usuarioId?: string): Promise<Empresa | null> {
+    let query = supabase
       .from('empresas')
       .select('*')
-      .eq('id', id)
-      .maybeSingle();
+      .eq('id', id);
+
+    if (usuarioId) {
+      query = query.eq('usuario_id', usuarioId);
+    }
+
+    const { data, error } = await query.maybeSingle();
 
     if (error) throw new AppError(error.message, 500);
     return data ? this.mapRow(data) : null;

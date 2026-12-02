@@ -17,16 +17,16 @@ export class EmpresaService {
     this.repository = repository;
   }
 
-  async listar(): Promise<Empresa[]> {
-    return this.repository.listar();
+  async listar(usuarioId?: string): Promise<Empresa[]> {
+    return this.repository.listar(usuarioId);
   }
 
-  async buscarPorId(id: number): Promise<Empresa> {
+  async buscarPorId(id: number, usuarioId?: string): Promise<Empresa> {
     if (Number.isNaN(id) || id <= 0) {
       throw new AppError('ID de empresa inválido.', 400);
     }
 
-    const empresa = await this.repository.buscarPorId(id);
+    const empresa = await this.repository.buscarPorId(id, usuarioId);
     if (!empresa) {
       throw new NotFoundError('Empresa não encontrada.');
     }
@@ -55,8 +55,8 @@ export class EmpresaService {
     });
   }
 
-  async atualizar(id: number, input: unknown): Promise<Empresa> {
-    const empresaAtual = await this.buscarPorId(id);
+  async atualizar(id: number, input: unknown, usuarioId?: string): Promise<Empresa> {
+    const empresaAtual = await this.buscarPorId(id, usuarioId);
     const dados = empresaSchema.parse(input);
     const cnpjNormalizado = normalizarCnpj(dados.cnpj);
 
@@ -78,8 +78,8 @@ export class EmpresaService {
     });
   }
 
-  async excluir(id: number): Promise<void> {
-    await this.buscarPorId(id);
+  async excluir(id: number, usuarioId?: string): Promise<void> {
+    await this.buscarPorId(id, usuarioId);
     await this.repository.excluir(id);
   }
 }
